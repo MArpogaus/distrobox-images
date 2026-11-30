@@ -16,16 +16,16 @@
 
 ** Flavours Overview
 
-This repository provides 26 pre-built container images across 5 distributions with
+This repository provides 18 pre-built container images across 5 distributions with
 composable layers. Each image is built from a single template using build args to
 select the base image and layer combination.
 
 | Distro   | Images                                                         |
 |----------+----------------------------------------------------------------|
-| Arch     | cider, emacs, latex, emacs-ai, emacs-latex, emacs-latex-ai, ai |
-| Fedora   | cider, emacs, latex, emacs-ai, emacs-latex, emacs-latex-ai, ai |
-| Alpine   | emacs, latex, emacs-ai, emacs-latex, emacs-latex-ai, ai        |
-| Debian   | cider, ai, claude-desktop                                      |
+| Arch     | cider, emacs, latex, emacs-ai, ai                              |
+| Fedora   | cider, emacs, latex, emacs-ai, ai                              |
+| Alpine   | emacs, emacs-ai, ai                                            |
+| Debian   | ai, claude-desktop                                             |
 | OpenSUSE | emacs, emacs-ai, ai                                            |
 
 The available layers are:
@@ -36,7 +36,7 @@ The available layers are:
 - *ai* — AI tools via npm (claude-code + opencode + gemini-cli + pi-coding-agent), with ACP adapters for [[https://github.com/xenodium/agent-shell][agent-shell]] (claude-agent-acp + pi-acp), plus the [[https://cli.github.com/][GitHub CLI]]
 - *claude-desktop* — Claude Desktop for Linux (beta), via Anthropic's apt repository
 
-Layers compose: =emacs-latex-ai-arch= is the =emacs=, =latex= and =ai= layers on the Arch
+Layers compose: =emacs-ai-arch= is the =emacs= and =ai= layers on the Arch
 base, while =ai-arch= is the =ai= layer on its own.
 
 ** Build System
@@ -54,10 +54,10 @@ All images share a single [[file:containerfiles/base.containerfile][base contain
 
 *** CI Pipeline
 
-The [[file:.github/workflows/build-and-publish.yml][build-and-publish workflow]] builds all 26 images from the matrix in
+The [[file:.github/workflows/build-and-publish.yml][build-and-publish workflow]] builds all 18 images from the matrix in
 [[file:.github/matrix.yaml][=.github/matrix.yaml=]]. Each entry specifies:
 
-- *image-name* — Output image name (e.g., =emacs-latex-ai-arch=)
+- *image-name* — Output image name (e.g., =emacs-ai-arch=)
 - *base-image* — Upstream toolbox base image
 - *layers* — Comma-separated layer scripts
 - *context* — Build context directory (=./context/<distro>=)
@@ -128,39 +128,8 @@ ever refers to. A tool that is missing breaks the image build, not the user's bo
 
 **** For secureblue and Other Security-Enhanced Systems
 
-If you're running [[https://secureblue.dev/][secureblue]] or similar security-enhanced distributions that enforce container signing policies, you'll need to configure your system to trust the container signatures.
-
-1. Create a registry configuration file:
-   #+begin_src bash
-     mkdir -p $HOME/.config/containers/registries.d
-     cat > $HOME/.config/containers/registries.d/ghcr.io-marpogaus.yaml << EOF
-      docker:
-        ghcr.io/marpogaus:
-          use-sigstore-attachments: true
-      EOF
-   #+end_src
-
-2. Update your container policy to allow signed images from this repository:
-   #+begin_src bash
-   # Backup existing policy
-   cp /etc/containers/policy.json $HOME/.config/containers/policy.json.bak
-
-   jq '.transports.docker["ghcr.io/marpogaus"] = [{"type": "sigstoreSigned", "keyPath": "/etc/pki/containers/marpogaus-cosign.pub", "signedIdentity": {"type": "matchRepository"}}]' $HOME/.config/containers/policy.json.bak > $HOME/.config/containers/policy.json
-   #+end_src
-
-3. Download and install the public key:
-   #+begin_src bash
-   # Create directory for custom keys
-   sudo mkdir -p $HOME/.config/pki/containers
-
-   # Download the public key
-   curl -o cosign.pub https://raw.githubusercontent.com/MArpogaus/distrobox-images/main/cosign.pub
-
-   # Install the key
-   sudo cp cosign.pub $HOME/.config/pki/containers/marpogaus-cosign.pub
-   #+end_src
-
-For rootful Containers container access, you'll need to modify the system policy directly.
+Hosts that enforce container signing policies, such as [[https://secureblue.dev/][secureblue]], must trust the signing key of this repository first.
+Both repositories sign with the same key. Follow the recipe in the [[https://github.com/MArpogaus/secureblue-images#using-pre-built-images][secureblue-images README]].
 
 *** Creating Your Own Images
 
