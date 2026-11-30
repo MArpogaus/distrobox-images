@@ -72,11 +72,11 @@
   base-image: quay.io/toolbx-images/alpine-toolbox:edge
   layers: emacs
   context: alpine
-- image-name: latex-alpine
-  base-image: quay.io/toolbx-images/alpine-toolbox:edge
-  layers: latex
-  context: alpine
-  free-disk-space: true
+# - image-name: latex-alpine
+#   base-image: quay.io/toolbx-images/alpine-toolbox:edge
+#   layers: latex
+#   context: alpine
+#   free-disk-space: true
 - image-name: emacs-ai-alpine
   base-image: quay.io/toolbx-images/alpine-toolbox:edge
   layers: emacs,ai

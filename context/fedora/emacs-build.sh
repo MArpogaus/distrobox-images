@@ -33,7 +33,6 @@ dnf install -y \
     R \
     ripgrep \
     shellcheck \
-    shfmt \
     tmux \
     tree \
     unzip \
