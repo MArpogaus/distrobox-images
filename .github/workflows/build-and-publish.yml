@@ -44,7 +44,7 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1     # v7.0.1
 
     - name: Build and Push Image
-      uses: MArpogaus/image-builder-action@24beffbc9a02320b343fdb1d59cae9d524739594   # v2.0.3
+      uses: MArpogaus/image-builder-action@cb57938c1525f6e75bdbaa06f9d81ae6c89e6ce8   # v2.0.4
       with:
         image-name: ${{ matrix.image-name }}
         containerfile: ./containerfiles/base.containerfile
