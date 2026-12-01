@@ -109,15 +109,15 @@
   layers: claude-desktop
   context: debian
 # OpenSUSE
-- image-name: emacs-opensuse
-  base-image: quay.io/toolbx-images/opensuse-toolbox:tumbleweed
-  layers: emacs
-  context: opensuse
-- image-name: emacs-ai-opensuse
-  base-image: quay.io/toolbx-images/opensuse-toolbox:tumbleweed
-  layers: emacs,ai
-  context: opensuse
-- image-name: ai-opensuse
-  base-image: quay.io/toolbx-images/opensuse-toolbox:tumbleweed
-  layers: ai
-  context: opensuse
+# - image-name: emacs-opensuse
+#   base-image: quay.io/toolbx-images/opensuse-toolbox:tumbleweed
+#   layers: emacs
+#   context: opensuse
+# - image-name: emacs-ai-opensuse
+#   base-image: quay.io/toolbx-images/opensuse-toolbox:tumbleweed
+#   layers: emacs,ai
+#   context: opensuse
+# - image-name: ai-opensuse
+#   base-image: quay.io/toolbx-images/opensuse-toolbox:tumbleweed
+#   layers: ai
+#   context: opensuse
