@@ -2,7 +2,7 @@
 set -ouex pipefail
 
 # Install Node.js and the GitHub CLI
-pacman -S --noconfirm --needed nodejs npm github-cli
+retry pacman -S --noconfirm --needed nodejs npm github-cli
 
 # Install AI agents and ACP adapters (agent-shell). The global prefix is pinned
 # because it differs per distro, and /usr/local is reserved for the export links.

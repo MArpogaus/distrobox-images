@@ -16,7 +16,7 @@
 
 ** Flavours Overview
 
-This repository provides 18 pre-built container images across 5 distributions with
+This repository provides 16 pre-built container images across 4 distributions with
 composable layers. Each image is built from a single template using build args to
 select the base image and layer combination.
 
@@ -24,9 +24,8 @@ select the base image and layer combination.
 |----------+----------------------------------------------------------------|
 | Arch     | cider, emacs, latex, emacs-ai, ai                              |
 | Fedora   | cider, emacs, latex, emacs-ai, ai                              |
-| Alpine   | emacs, emacs-ai, ai                                            |
+| Alpine   | emacs, latex, emacs-ai, ai                                     |
 | Debian   | ai, claude-desktop                                             |
-| OpenSUSE | emacs, emacs-ai, ai                                            |
 
 The available layers are:
 
@@ -54,7 +53,7 @@ All images share a single [[file:containerfiles/base.containerfile][base contain
 
 *** CI Pipeline
 
-The [[file:.github/workflows/build-and-publish.yml][build-and-publish workflow]] builds all 18 images from the matrix in
+The [[file:.github/workflows/build-and-publish.yml][build-and-publish workflow]] builds all 16 images from the matrix in
 [[file:.github/matrix.yaml][=.github/matrix.yaml=]]. Each entry specifies:
 
 - *image-name* — Output image name (e.g., =emacs-ai-arch=)

@@ -1,7 +1,7 @@
 #!/bin/bash
 set -ouex pipefail
 
-pacman -S --noconfirm \
+retry pacman -S --noconfirm \
     biber \
     perl-file-homedir \
     perl-yaml-tiny \

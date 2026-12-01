@@ -1,0 +1,8 @@
+#!/bin/bash
+# Run a command up to three times: a slow mirror makes pacman fail now and then.
+for attempt in 1 2 3; do
+    "$@" && exit 0
+    echo "retry: attempt ${attempt} failed: $*" >&2
+    sleep 10
+done
+exit 1
