@@ -34,9 +34,7 @@ jobs:
     needs: matrix
     permissions:
       contents: read
-      actions: read
       packages: write
-      id-token: write
     strategy:
       matrix:
         include: ${{ fromJSON(needs.matrix.outputs.include) }}
