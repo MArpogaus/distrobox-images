@@ -3,9 +3,8 @@
 #
 # Exports use distrobox assemble's native exported_apps/exported_bins keys, which
 # run as the invoking user after the box is created. Both need absolute paths, so
-# each layer build script asserts that the paths below exist and fails the build if
-# they moved. Distro packages land in /usr/bin; the ai layer pins npm's global
-# prefix to /usr/local because it otherwise differs per distro.
+# every layer build script links what it exports into /usr/local/bin or
+# /usr/local/share/applications, and those are the only paths named here.
 #
 # The committed file is the only output; the pre-commit hook regenerates it and
 # CI fails if it drifts from the matrix.
@@ -20,11 +19,6 @@ out=${repo_root}/distrobox.ini
 apps_path=/usr/local/share/applications
 bins_path=/usr/local/bin
 
-if ! command -v yq >/dev/null; then
-    echo "gen-distrobox-ini: yq is required (https://github.com/mikefarah/yq)" >&2
-    exit 1
-fi
-
 # What each layer exports. Keep in sync with context/*/<layer>-build.sh.
 layer_apps() {
     case $1 in
@@ -36,25 +30,14 @@ layer_apps() {
 
 layer_bins() {
     case $1 in
-    latex)
-        local all_bins=()
-        for b in biber bibtex dvisvgm latex latexdiff latexdiff-vc latexindent latexmk lualatex pdflatex xelatex; do
-            all_bins+=("$bins_path"/"$b")
-        done
-
-        echo "${all_bins[@]}"
-        ;;
-
+    latex) echo "$bins_path"/{biber,bibtex,dvisvgm,latex,latexdiff,latexdiff-vc,latexindent,latexmk,lualatex,pdflatex,xelatex} ;;
     ai) echo "$bins_path"/claude "$bins_path"/opencode "$bins_path"/gemini "$bins_path"/pi ;;
     esac
 }
 
 # Read the matrix up front: a process substitution feeding the loop below would
 # swallow a yq failure and silently produce an empty file.
-if ! entries=$(yq -r '.[] | .["image-name"] + " " + .layers' "${matrix}"); then
-    echo "gen-distrobox-ini: could not read ${matrix}" >&2
-    exit 1
-fi
+entries=$(yq -r '.[] | .["image-name"] + " " + .layers' "${matrix}")
 if [ -z "${entries}" ]; then
     echo "gen-distrobox-ini: no images found in ${matrix}" >&2
     exit 1
