@@ -111,10 +111,6 @@ distrobox assemble create --file distrobox.ini --name emacs-arch
 distrobox assemble create --file distrobox.ini
 #+end_src
 
-The file is also attached as an asset to every tagged release. The committed copy
-tracks =:latest=; the copy attached to a release pins the release's image tag instead,
-so assembling from a release asset reproduces that exact set of images.
-
 Each profile declares its exports with distrobox's own =exported_apps= and
 =exported_bins= keys, so creating a box also puts =emacs=, the LaTeX binaries, the AI
 CLIs and the Cider and Claude Desktop launchers into =~/.local/bin= and your
@@ -195,7 +191,7 @@ To fork this repository and create your own signed container images:
 
 ** Contributing
 
-Any contributions are greatly appreciated! If you have a question, an issue or would like to contribute, please read our [[file:CONTRIBUTING.md][contributing guidelines]].
+Contributions are welcome. Open an issue or a pull request.
 
 ** License
 
