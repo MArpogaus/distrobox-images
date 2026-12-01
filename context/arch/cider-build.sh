@@ -13,9 +13,9 @@ Server = https://repo.cider.sh/arch
 EOF
 
 # Refresh package database
-pacman -Syyu --noconfirm
+retry pacman -Syyu --noconfirm
 
-pacman -S --noconfirm cider pipewire-pulse
+retry pacman -S --noconfirm cider pipewire-pulse
 
 # distrobox.ini only refers to /usr/local; link what this layer exports into it
 mkdir -p /usr/local/share/applications
