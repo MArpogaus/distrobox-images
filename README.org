@@ -65,8 +65,8 @@ That matrix is also the source of truth for =distrobox.ini=, which
 [[file:scripts/gen-distrobox-ini.sh][=scripts/gen-distrobox-ini.sh=]] regenerates via pre-commit. The generated file is
 committed, and CI fails if it is out of date.
 
-Every build produces a cryptographically signed image with SLSA Level 3 provenance
-via [[https://github.com/MArpogaus/image-builder-action][image-builder-action]].
+Every build produces a cosign-signed image via
+[[https://github.com/MArpogaus/image-builder-action][image-builder-action]].
 
 ** About The Project
 
