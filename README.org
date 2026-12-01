@@ -65,7 +65,7 @@ That matrix is also the source of truth for =distrobox.ini=, which
 [[file:scripts/gen-distrobox-ini.sh][=scripts/gen-distrobox-ini.sh=]] regenerates via pre-commit. The generated file is
 committed, and CI fails if it is out of date.
 
-Every build produces a cosign-signed image via
+Every published image is cosign-signed by
 [[https://github.com/MArpogaus/image-builder-action][image-builder-action]].
 
 ** About The Project
@@ -137,7 +137,7 @@ To fork this repository and create your own signed container images:
    - Scripts must use =set -ouex pipefail= and perform their installation/configuration
    - To have distrobox export what the layer installs, link it into =/usr/local/bin=
      (=ln -sf "$(command -v mytool)" /usr/local/bin/mytool=) or
-     =/usr/local/share/applications=, then add the layer to the tables in
+     =/usr/local/share/applications=, then add the layer to =layer_apps=/=layer_bins= and the layer list in
      =scripts/gen-distrobox-ini.sh=. Never hardcode the tool's real path: =assemble=
      aborts if an exported path is missing, so a wrong guess breaks the user's box,
      whereas a failed link breaks the build where you can see it.
