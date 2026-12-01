@@ -5,7 +5,6 @@ on:
   - cron: 0 7 * * *
   push:
     branches: [main, dev]
-    # Publish semver tags as releases.
     tags: [v*.*.*]
      # don't rebuild if only documentation has changed
     paths-ignore: ['**.md', '**.org']
@@ -32,6 +31,7 @@ jobs:
   build:
     name: Build ${{ matrix.image-name }}
     needs: matrix
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
@@ -39,15 +39,19 @@ jobs:
       matrix:
         include: ${{ fromJSON(needs.matrix.outputs.include) }}
       fail-fast: false
-    uses: ./.github/workflows/build-and-publish-one-image.yml
-    with:
-      image-name: ${{ matrix.image-name }}
-      containerfile: ./containerfiles/base.containerfile
-      context: ./context/${{ matrix.context }}
-      platform: linux/amd64
-      free-disk-space: ${{ matrix.free-disk-space == true }}
-      build-args: |
-        BASE_IMAGE=${{ matrix.base-image }}
-        LAYERS=${{ matrix.layers }}
-    secrets:
-      SIGNING_SECRET: ${{ secrets.SIGNING_SECRET }}
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1     # v7.0.1
+
+    - name: Build and Push Image
+      uses: MArpogaus/image-builder-action@24beffbc9a02320b343fdb1d59cae9d524739594   # v2.0.3
+      with:
+        image-name: ${{ matrix.image-name }}
+        containerfile: ./containerfiles/base.containerfile
+        context: ./context/${{ matrix.context }}
+        platform: linux/amd64
+        free-disk-space: ${{ matrix.free-disk-space == true }}
+        build-args: |
+          BASE_IMAGE=${{ matrix.base-image }}
+          LAYERS=${{ matrix.layers }}
+        signing-secret: ${{ secrets.SIGNING_SECRET }}
